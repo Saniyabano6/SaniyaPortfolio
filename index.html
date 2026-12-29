@@ -1,359 +1,1003 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Saniya Bano — AI/ML Engineer & Developer</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Saniya Bano | AI/ML Engineer & Developer</title>
+
+  <meta name="description" content="Saniya Bano's portfolio — AI/ML, Generative AI, web development and software projects.">
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
+
 <body>
 
-<canvas id="neural-canvas"></canvas>
-<div class="cursor-dot" id="cursorDot"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+  <!-- NAVBAR -->
+  <header id="navbar">
+    <nav class="nav-container">
 
-<!-- NAV -->
-<nav id="navbar">
-  <div class="nav-logo">SB<span class="dot">.</span></div>
-  <ul class="nav-links">
-    <li><a href="#home">Home</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <a href="Saniya_Bano_Resume_Final.docx" download class="nav-btn">Download CV</a>
-  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
-</nav>
+      <a href="#home" class="logo">Saniya<span>.</span></a>
 
-<!-- HERO -->
-<section id="home" class="hero">
-  <div class="hero-content">
-    <div class="hero-tag">
-      <span class="blink-bar">|</span>&nbsp; Currently learning AI / ML
-    </div>
-    <h1 class="hero-name">
-      <span class="line1">Saniya</span>
-      <span class="line2">Bano</span>
-    </h1>
-    <div class="hero-roles">
-      <span id="roleText"></span><span class="cursor-blink">|</span>
-    </div>
-    <p class="hero-desc">
-      Electronics Engineering undergrad at HBTU Kanpur &mdash; building intelligent systems, training models, and shipping real products. <span class="highlight">AIR 33 &middot; CUET-UG 2025.</span>
-    </p>
-    <div class="hero-cta">
-      <a href="#projects" class="btn-primary">View Projects</a>
-      <a href="#contact" class="btn-secondary">Let's Connect</a>
-    </div>
-    <div class="hero-stats">
-      <div class="stat"><span class="stat-num">4+</span><span class="stat-label">Projects</span></div>
-      <div class="stat-div"></div>
-      <div class="stat"><span class="stat-num">81%</span><span class="stat-label">Diploma Score</span></div>
-      <div class="stat-div"></div>
-      <div class="stat"><span class="stat-num">AIR 33</span><span class="stat-label">CUET-UG 2025</span></div>
-    </div>
-  </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact" class="nav-cta">Let's Connect ↗</a></li>
+      </ul>
 
-  <div class="hero-visual">
-    <div class="model-card">
-      <div class="model-header">
-        <span class="model-dot red"></span>
-        <span class="model-dot yellow"></span>
-        <span class="model-dot green"></span>
-        <span class="model-title">model_training.py</span>
-      </div>
-      <div class="model-body">
-        <div class="code-line"><span class="kw">import</span> <span class="lib">tensorflow</span> <span class="kw">as</span> tf</div>
-        <div class="code-line"><span class="kw">from</span> <span class="lib">sklearn</span> <span class="kw">import</span> metrics</div>
-        <div class="code-line"><span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np</div>
-        <div class="code-line blank"></div>
-        <div class="code-line"><span class="fn">model</span> = tf.keras.Sequential([</div>
-        <div class="code-line indent"><span class="fn">Dense</span>(<span class="num">128</span>, activation=<span class="str">'relu'</span>),</div>
-        <div class="code-line indent"><span class="fn">Dropout</span>(<span class="num">0.3</span>),</div>
-        <div class="code-line indent"><span class="fn">Dense</span>(<span class="num">64</span>, activation=<span class="str">'relu'</span>),</div>
-        <div class="code-line indent"><span class="fn">Dense</span>(<span class="num">1</span>, activation=<span class="str">'sigmoid'</span>)</div>
-        <div class="code-line">])</div>
-        <div class="code-line blank"></div>
-        <div class="code-line"><span class="cm"># Training epoch 12/50...</span></div>
-        <div class="progress-bar-wrap"><div class="progress-bar"></div></div>
-        <div class="metrics-row">
-          <span class="metric">loss: <span class="metric-val" id="lossVal">0.243</span></span>
-          <span class="metric">acc: <span class="metric-val" id="accVal">91.2%</span></span>
+      <button class="hamburger" id="hamburger"
+        aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fas fa-bars"></i>
+      </button>
+
+    </nav>
+  </header>
+
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+
+    <canvas id="neuralCanvas" class="neural-canvas"></canvas>
+
+    <div class="hero-container">
+      <div class="hero-content">
+
+        <div class="hero-tag">
+          Open to AI/ML & Software Opportunities
         </div>
+
+        <p class="hero-subtitle">Hello, I'm Saniya Bano</p>
+
+        <h1>
+          Building ideas into
+          <span>intelligent solutions.</span>
+        </h1>
+
+        <p>
+          I'm an Electronics Engineering student exploring the world
+          of Artificial Intelligence, Machine Learning and Generative AI.
+          I enjoy building practical applications that solve real-world problems.
+        </p>
+
+        <p>
+          <strong>I'm a </strong>
+          <span id="typewriter">AI/ML Enthusiast</span>
+        </p>
+
+        <div class="hero-buttons">
+
+          <a href="#projects" class="btn btn-primary">
+            Explore My Work <i class="fas fa-arrow-right"></i>
+          </a>
+
+          <a href="#contact" class="btn btn-secondary">
+            Contact Me
+          </a>
+
+        </div>
+
+        <div class="hero-meta">
+
+          <div class="hero-meta-item">
+            <strong>AI/ML</strong>
+            <span>Area of Interest</span>
+          </div>
+
+          <div class="hero-meta-item">
+            <strong>Python</strong>
+            <span>Core Technology</span>
+          </div>
+
+          <div class="hero-meta-item">
+            <strong>Projects</strong>
+            <span>Learning by Building</span>
+          </div>
+
+        </div>
+
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="scroll-hint">
-    <span>scroll</span>
-    <div class="scroll-line"></div>
-  </div>
-</section>
 
-<!-- ABOUT -->
-<section id="about" class="about reveal">
-  <div class="section-tag">01 / About</div>
-  <div class="about-grid">
-    <div class="about-left">
-      <h2 class="section-title">Who I Am</h2>
-      <p>I'm a second-year <strong>B.Tech Electronics Engineering</strong> student at Harcourt Butler Technical University, Kanpur &mdash; with a Diploma in Computer Science (Ranked 1st, 81%).</p>
-      <p>I sit at the intersection of <strong>hardware and software</strong> &mdash; comfortable with circuit analysis and breadboard prototyping, but equally at home training neural networks and shipping web APIs.</p>
-      <p>Right now I'm diving deep into <strong>AI/ML</strong> &mdash; exploring CNNs, RNNs, ANNs, and NLP while building real projects that solve real problems.</p>
-      <div class="about-badges">
-        <span class="badge">HBTU Kanpur</span>
-        <span class="badge">Kanpur, India</span>
-        <span class="badge">AI / ML Learner</span>
-        <span class="badge">Open Source</span>
-      </div>
-    </div>
-    <div class="about-right">
-      <div class="learning-card">
-        <div class="lc-header">Currently Learning</div>
-        <div class="lc-items">
-          <div class="lc-item">
-            <div class="lc-icon-box">DL</div>
-            <div class="lc-text"><div class="lc-name">Deep Learning</div><div class="lc-sub">CNN &middot; RNN &middot; ANN</div></div>
-            <div class="lc-bar"><div class="lc-fill" style="width:65%"></div></div>
-          </div>
-          <div class="lc-item">
-            <div class="lc-icon-box">NLP</div>
-            <div class="lc-text"><div class="lc-name">NLP</div><div class="lc-sub">Text Processing &middot; Transformers</div></div>
-            <div class="lc-bar"><div class="lc-fill" style="width:45%"></div></div>
-          </div>
-          <div class="lc-item">
-            <div class="lc-icon-box">DS</div>
-            <div class="lc-text"><div class="lc-name">Data Science</div><div class="lc-sub">Pandas &middot; Sklearn &middot; TF</div></div>
-            <div class="lc-bar"><div class="lc-fill" style="width:70%"></div></div>
-          </div>
-          <div class="lc-item">
-            <div class="lc-icon-box">API</div>
-            <div class="lc-text"><div class="lc-name">FastAPI + MLOps</div><div class="lc-sub">Model Deployment</div></div>
-            <div class="lc-bar"><div class="lc-fill" style="width:55%"></div></div>
+  <!-- ABOUT SECTION -->
+  <section id="about">
+
+    <div class="section-container">
+
+      <div class="about-grid">
+
+        <div class="about-image">
+          <div class="project-placeholder">
+            <span>✦</span>
+            <h2>Saniya Bano</h2>
+            <p>Learning. Building. Growing.</p>
           </div>
         </div>
-      </div>
-      <div class="edu-card">
-        <div class="edu-item">
-          <div class="edu-year">2025&ndash;28</div>
-          <div class="edu-info"><div class="edu-deg">B.Tech Electronics Engineering</div><div class="edu-inst">HBTU Kanpur</div></div>
+
+        <div class="about-content">
+
+          <div class="section-label">ABOUT ME</div>
+
+          <h2 class="section-title">
+            Turning curiosity into
+            <span>creation.</span>
+          </h2>
+
+          <p>
+            I'm Saniya Bano, a B.Tech Electronics Engineering student
+            at Harcourt Butler Technical University, Kanpur.
+          </p>
+
+          <p>
+            My journey started with a Diploma in Computer Science,
+            where I developed an interest in programming and technology.
+            Today, I'm exploring Artificial Intelligence, Machine Learning,
+            Generative AI and software development.
+          </p>
+
+          <p>
+            I believe in learning by building. From machine learning
+            applications to web-based products, I enjoy experimenting
+            with ideas and turning them into working projects.
+          </p>
+
+          <div class="about-info">
+
+            <div class="about-info-item">
+              <span>Education</span>
+              <strong>B.Tech Engineering</strong>
+            </div>
+
+            <div class="about-info-item">
+              <span>University</span>
+              <strong>HBTU Kanpur</strong>
+            </div>
+
+            <div class="about-info-item">
+              <span>Primary Interest</span>
+              <strong>AI & Generative AI</strong>
+            </div>
+
+            <div class="about-info-item">
+              <span>Currently Learning</span>
+              <strong>Agentic AI & DSA</strong>
+            </div>
+
+          </div>
+
         </div>
-        <div class="edu-item">
-          <div class="edu-year">2022&ndash;25</div>
-          <div class="edu-info"><div class="edu-deg">Diploma in CS Engineering</div><div class="edu-inst">GGP Bahraich &middot; 81% &middot; Rank 1</div></div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- SKILLS SECTION -->
+  <section id="skills">
+
+    <div class="section-container">
+
+      <div class="section-label">WHAT I WORK WITH</div>
+
+      <h2 class="section-title">
+        My Technical <span>Toolkit.</span>
+      </h2>
+
+      <p class="section-description">
+        Technologies and tools I'm learning and using to build
+        intelligent applications and software solutions.
+      </p>
+
+      <div class="skills-grid">
+
+        <div class="skill-card reveal">
+          <div class="skill-icon">
+            <i class="fas fa-brain"></i>
+          </div>
+          <h3>AI & Machine Learning</h3>
+          <p>Building predictive models and exploring intelligent systems.</p>
+          <div class="skill-tags">
+            <span>Machine Learning</span>
+            <span>Deep Learning</span>
+            <span>NLP</span>
+            <span>Scikit-learn</span>
+            <span>TensorFlow</span>
+            <span>PyTorch</span>
+          </div>
         </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-icon">
+            <i class="fas fa-robot"></i>
+          </div>
+          <h3>Generative AI</h3>
+          <p>Exploring LLM-powered applications and retrieval systems.</p>
+          <div class="skill-tags">
+            <span>LLMs</span>
+            <span>RAG</span>
+            <span>LangChain</span>
+            <span>FAISS</span>
+            <span>ChromaDB</span>
+            <span>Agents</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-icon">
+            <i class="fas fa-code"></i>
+          </div>
+          <h3>Programming</h3>
+          <p>Writing code and developing problem-solving skills.</p>
+          <div class="skill-tags">
+            <span>Python</span>
+            <span>C++</span>
+            <span>C</span>
+            <span>JavaScript</span>
+            <span>DSA</span>
+            <span>SQL</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-icon">
+            <i class="fas fa-globe"></i>
+          </div>
+          <h3>Web Development</h3>
+          <p>Creating interactive applications and web experiences.</p>
+          <div class="skill-tags">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>FastAPI</span>
+            <span>Flask</span>
+            <span>Streamlit</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-icon">
+            <i class="fas fa-database"></i>
+          </div>
+          <h3>Data & Databases</h3>
+          <p>Working with data processing, analysis and storage.</p>
+          <div class="skill-tags">
+            <span>NumPy</span>
+            <span>Pandas</span>
+            <span>MongoDB</span>
+            <span>SQL Server</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-icon">
+            <i class="fas fa-screwdriver-wrench"></i>
+          </div>
+          <h3>Tools & Platforms</h3>
+          <p>Using development tools to build and deploy projects.</p>
+          <div class="skill-tags">
+            <span>Git</span>
+            <span>GitHub</span>
+            <span>VS Code</span>
+            <span>Render</span>
+            <span>Supabase</span>
+          </div>
+        </div>
+
       </div>
-    </div>
-  </div>
-</section>
 
-<!-- SKILLS -->
-<section id="skills" class="skills reveal">
-  <div class="section-tag">02 / Skills</div>
-  <h2 class="section-title">Tech Stack</h2>
-  <div class="skills-grid">
-    <div class="skill-card">
-      <div class="skill-icon-txt">{ }</div>
-      <div class="skill-card-title">Languages</div>
-      <div class="skill-tags"><span>Python</span><span>C</span><span>JavaScript</span><span>MATLAB</span><span>SQL</span></div>
     </div>
-    <div class="skill-card featured">
-      <div class="skill-icon-txt">AI</div>
-      <div class="skill-card-title">AI / ML</div>
-      <div class="skill-tags"><span>Machine Learning</span><span>Deep Learning</span><span>CNN</span><span>ANN</span><span>RNN</span><span>NLP — Beginner</span><span>TF-IDF</span></div>
-    </div>
-    <div class="skill-card featured">
-      <div class="skill-icon-txt">[ ]</div>
-      <div class="skill-card-title">Data Science</div>
-      <div class="skill-tags"><span>TensorFlow</span><span>NumPy</span><span>Pandas</span><span>Matplotlib</span><span>Scikit-learn</span></div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon-txt">&lt;/&gt;</div>
-      <div class="skill-card-title">Web Dev</div>
-      <div class="skill-tags"><span>FastAPI</span><span>Streamlit</span><span>ASP.NET MVC</span><span>HTML5</span><span>CSS3</span><span>Bootstrap</span></div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon-txt">DB</div>
-      <div class="skill-card-title">Databases</div>
-      <div class="skill-tags"><span>SQL Server</span><span>MongoDB</span><span>DBMS</span></div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon-txt">EC</div>
-      <div class="skill-card-title">Electronics</div>
-      <div class="skill-tags"><span>Circuit Analysis</span><span>Proteus</span><span>LTspice</span><span>Analog Electronics</span></div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- PROJECTS -->
-<section id="projects" class="projects reveal">
-  <div class="section-tag">03 / Projects</div>
-  <h2 class="section-title">What I've Built</h2>
-  <div class="projects-grid">
 
-    <div class="project-card featured-project">
-      <div class="project-badge">Featured</div>
-      <div class="project-top">
-        <div class="project-icon-txt">CINE</div>
-        <a href="https://github.com/Saniyabano6/AIBasedMovie-recom" target="_blank" class="p-link">GitHub &nearr;</a>
+  <!-- PROJECTS SECTION -->
+  <section id="projects">
+
+    <div class="section-container">
+
+      <div class="section-label">MY WORK</div>
+
+      <h2 class="section-title">
+        Ideas turned into <span>projects.</span>
+      </h2>
+
+      <p class="section-description">
+        A selection of projects where I experiment with technology,
+        solve problems and bring ideas to life.
+      </p>
+
+      <div class="projects-grid">
+
+
+        <!-- PROJECT 1: HOMeMUSE -->
+        <div class="project-card reveal">
+
+          <div class="project-image homemuse-image">
+            <div class="project-placeholder">
+              <span>✦</span>
+              <h2>HomeMuse</h2>
+              <p>Creativity meets technology</p>
+            </div>
+          </div>
+
+          <div class="project-content">
+
+            <span class="project-category">CREATIVE PLATFORM</span>
+
+            <h3>HomeMuse</h3>
+
+            <p>
+              A creative product platform designed to bring ideas
+              to life through personalized creations. Exploring
+              how technology can make discovering and creating
+              unique products easier.
+            </p>
+
+            <div class="project-tech">
+              <span>Web Development</span>
+              <span>JavaScript</span>
+              <span>UI/UX</span>
+            </div>
+
+            <div class="project-links">
+              <a href="https://github.com/Saniyabano6/HomeMuse"
+                 target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-github"></i> GitHub Repository ↗
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- PROJECT 2: DOABLE -->
+        <div class="project-card reveal">
+
+          <div class="project-image doable-image">
+            <div class="project-placeholder">
+              <span>✓</span>
+              <h2>DoAble</h2>
+              <p>Tasks made easier</p>
+            </div>
+          </div>
+
+          <div class="project-content">
+
+            <span class="project-category">WEB APPLICATION</span>
+
+            <h3>DoAble</h3>
+
+            <p>
+              A local task marketplace connecting people who need
+              tasks completed with nearby service providers.
+              Designed to make finding help and earning money easier.
+            </p>
+
+            <div class="project-tech">
+              <span>Web Development</span>
+              <span>JavaScript</span>
+              <span>Supabase</span>
+            </div>
+
+            <div class="project-links">
+
+              <a href="https://github.com/Saniyabano6/DoAble"
+                 target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-github"></i> GitHub ↗
+              </a>
+
+              <a href="https://doable-0svs.onrender.com/"
+                 target="_blank" rel="noopener noreferrer">
+                <i class="fas fa-external-link-alt"></i> Live Website ↗
+              </a>
+
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- PROJECT 3: NEWS RESEARCH TOOL -->
+        <div class="project-card reveal">
+
+          <div class="project-image">
+            <div class="project-placeholder">
+              <span>◈</span>
+              <h2>News Research Tool</h2>
+              <p>Research powered by AI</p>
+            </div>
+          </div>
+
+          <div class="project-content">
+
+            <span class="project-category">GENERATIVE AI</span>
+
+            <h3>News Research Tool</h3>
+
+            <p>
+              An AI-powered research application that processes
+              news articles and answers user questions using
+              retrieval-augmented generation with source citations.
+            </p>
+
+            <div class="project-tech">
+              <span>LangChain</span>
+              <span>FAISS</span>
+              <span>Groq</span>
+              <span>LLaMA</span>
+              <span>Streamlit</span>
+            </div>
+
+            <div class="project-links">
+              <a href="https://github.com/Saniyabano6/Research-tool"
+                 target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-github"></i> GitHub Repository ↗
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- PROJECT 4: MOVIE RECOMMENDATION -->
+        <div class="project-card reveal">
+
+          <div class="project-image">
+            <div class="project-placeholder">
+              <span>✧</span>
+              <h2>CineScope</h2>
+              <p>Discover your next favourite movie</p>
+            </div>
+          </div>
+
+          <div class="project-content">
+
+            <span class="project-category">MACHINE LEARNING</span>
+
+            <h3>CineScope</h3>
+
+            <p>
+              A movie recommendation application that uses
+              content-based filtering and cosine similarity
+              to recommend movies based on user preferences.
+            </p>
+
+            <div class="project-tech">
+              <span>Python</span>
+              <span>TF-IDF</span>
+              <span>Cosine Similarity</span>
+              <span>FastAPI</span>
+            </div>
+
+            <div class="project-links">
+              <a href="https://github.com/Saniyabano6/AIBasedMovie-recom"
+                 target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-github"></i> GitHub Repository ↗
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- PROJECT 5: STUDENT PERFORMANCE -->
+        <div class="project-card reveal">
+
+          <div class="project-image">
+            <div class="project-placeholder">
+              <span>⌁</span>
+              <h2>Student Performance</h2>
+              <p>Predictive machine learning</p>
+            </div>
+          </div>
+
+          <div class="project-content">
+
+            <span class="project-category">MACHINE LEARNING</span>
+
+            <h3>Student Performance Predictor</h3>
+
+            <p>
+              A machine learning application that predicts student
+              performance using regression models and a simple
+              web interface.
+            </p>
+
+            <div class="project-tech">
+              <span>Python</span>
+              <span>Scikit-learn</span>
+              <span>Flask</span>
+              <span>Machine Learning</span>
+            </div>
+
+            <div class="project-links">
+              <a href="https://github.com/Saniyabano6/MLProject"
+                 target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-github"></i> GitHub Repository ↗
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- PROJECT 6: DATA ANALYSIS -->
+        <div class="project-card reveal">
+
+          <div class="project-image">
+            <div class="project-placeholder">
+              <span>▥</span>
+              <h2>Data Analysis</h2>
+              <p>Finding insights in data</p>
+            </div>
+          </div>
+
+          <div class="project-content">
+
+            <span class="project-category">DATA SCIENCE</span>
+
+            <h3>Exploratory Data Analysis</h3>
+
+            <p>
+              A collection of data analysis work focused on
+              understanding datasets, identifying patterns
+              and extracting useful insights.
+            </p>
+
+            <div class="project-tech">
+              <span>Python</span>
+              <span>Pandas</span>
+              <span>NumPy</span>
+              <span>Data Analysis</span>
+            </div>
+
+            <div class="project-links">
+              <a href="https://github.com/Saniyabano6/ExploratoryDataAnalysis"
+                 target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-github"></i> GitHub Repository ↗
+              </a>
+            </div>
+
+          </div>
+        </div>
+
       </div>
-      <h3 class="project-title">CineScope</h3>
-      <p class="project-sub">AI-Powered Movie Recommendation System</p>
-      <p class="project-desc">Full-stack AI recommendation app using TF-IDF content-based filtering with live TMDB API. FastAPI async backend + Streamlit frontend. Deployed on Render with genre-based fallback and full detail pages.</p>
-      <div class="project-tags"><span>Python</span><span>TF-IDF</span><span>FastAPI</span><span>Streamlit</span><span>TMDB API</span><span>Render</span></div>
-    </div>
 
-    <div class="project-card">
-      <div class="project-top">
-        <div class="project-icon-txt">VOICE</div>
-        <a href="https://github.com/Saniyabano6" target="_blank" class="p-link">GitHub &nearr;</a>
+    </div>
+  </section>
+
+
+  <!-- EXPERIENCE AND EDUCATION -->
+  <section id="experience">
+
+    <div class="section-container">
+
+      <div class="section-label">MY JOURNEY</div>
+
+      <h2 class="section-title">
+        Education & <span>Experience.</span>
+      </h2>
+
+      <div class="timeline">
+
+        <div class="timeline-item reveal">
+          <div class="timeline-content">
+            <div class="timeline-date">2025 – 2028</div>
+            <h3>B.Tech in Electronics Engineering</h3>
+            <p>
+              Harcourt Butler Technical University, Kanpur.
+              Exploring programming, software development and
+              Artificial Intelligence alongside engineering studies.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-content">
+            <div class="timeline-date">2022 – 2025</div>
+            <h3>Diploma in Computer Science</h3>
+            <p>
+              Government Girls Polytechnic, Bahraich.
+              Developed foundational knowledge in computer science
+              and programming.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-content">
+            <div class="timeline-date">2027</div>
+            <h3>DMRC Internship</h3>
+            <p>
+              Internship experience at Delhi Metro Rail Corporation.
+              Exploring professional engineering environments
+              and practical technical learning.
+            </p>
+          </div>
+        </div>
+
       </div>
-      <h3 class="project-title">AI Voice Assistant</h3>
-      <p class="project-sub">NLP-Powered Voice Interface</p>
-      <p class="project-desc">AI assistant that takes voice commands using SpeechRecognition and responds via Pyttsx3. Handles web search, app launching, and date/time queries through NLP-based intent recognition.</p>
-      <div class="project-tags"><span>Python</span><span>NLP</span><span>SpeechRecognition</span><span>Pyttsx3</span></div>
-    </div>
 
-    <div class="project-card">
-      <div class="project-top">
-        <div class="project-icon-txt">SIG</div>
+    </div>
+  </section>
+
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+
+    <div class="section-container">
+
+      <div class="section-label">MILESTONES</div>
+
+      <h2 class="section-title">
+        Small steps, <span>big ambitions.</span>
+      </h2>
+
+      <div class="achieve-grid">
+
+        <div class="achievement-card reveal">
+          <div class="achievement-icon">🏆</div>
+          <h3>1st Rank</h3>
+          <p>Diploma Computer Science batch</p>
+        </div>
+
+        <div class="achievement-card reveal">
+          <div class="achievement-icon">🎓</div>
+          <h3>HBTU</h3>
+          <p>Joined through lateral entry</p>
+        </div>
+
+        <div class="achievement-card reveal">
+          <div class="achievement-icon">💻</div>
+          <h3>50+</h3>
+          <p>LeetCode problems solved</p>
+        </div>
+
       </div>
-      <h3 class="project-title">Signal Processing Simulation</h3>
-      <p class="project-sub">MATLAB Engineering Simulation</p>
-      <p class="project-desc">Simulated unit step, impulse, sinusoidal, and complex exponential signals in MATLAB. Visualized real, imaginary, magnitude, and phase components for engineering analysis.</p>
-      <div class="project-tags"><span>MATLAB</span><span>Signal Processing</span><span>Simulation</span></div>
-    </div>
 
-    <div class="project-card">
-      <div class="project-top">
-        <div class="project-icon-txt">DATA</div>
+    </div>
+  </section>
+
+
+  <!-- CONTACT -->
+  <section id="contact">
+
+    <div class="section-container">
+
+      <div class="section-label">GET IN TOUCH</div>
+
+      <h2 class="section-title">
+        Have an idea? Let's <span>connect.</span>
+      </h2>
+
+      <p class="section-description">
+        I'm always interested in learning, collaborating,
+        building projects and exploring new opportunities.
+      </p>
+
+      <div class="contact-grid">
+
+        <div class="contact-info">
+
+          <p>
+            Whether you have an interesting project, an internship
+            opportunity or simply want to connect, feel free to reach out.
+          </p>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div>
+              <span>Email</span>
+              <a href="mailto:YOUR_EMAIL@example.com">
+                YOUR_EMAIL@example.com
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fab fa-github"></i>
+            </div>
+            <div>
+              <span>GitHub</span>
+              <a href="https://github.com/Saniyabano6"
+                 target="_blank" rel="noopener noreferrer">
+                github.com/Saniyabano6
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fab fa-linkedin-in"></i>
+            </div>
+            <div>
+              <span>LinkedIn</span>
+              <a href="https://www.linkedin.com/in/saniya-bano-bba467316/"
+                 target="_blank" rel="noopener noreferrer">
+                Connect on LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <a href="https://github.com/Saniyabano6"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="GitHub">
+              <i class="fab fa-github"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/saniya-bano-bba467316/"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+          </div>
+
+        </div>
+
+
+        <!-- CONTACT FORM -->
+        <form class="contact-form" id="contactForm">
+
+          <input type="text" id="contactName"
+            placeholder="Your name" required>
+
+          <input type="email" id="contactEmail"
+            placeholder="Your email address" required>
+
+          <input type="text" id="contactSubject"
+            placeholder="Subject">
+
+          <textarea id="contactMessage"
+            placeholder="Tell me about your idea..."
+            required></textarea>
+
+          <button type="submit" class="btn btn-primary">
+            Send Message <i class="fas fa-paper-plane"></i>
+          </button>
+
+        </form>
+
       </div>
-      <h3 class="project-title">Python Data Processing</h3>
-      <p class="project-sub">Data Analysis &amp; Visualization</p>
-      <p class="project-desc">Collection of data analysis and visualization scripts for engineering datasets. Numerical computations, multi-type graph plotting, and statistical analysis.</p>
-      <div class="project-tags"><span>NumPy</span><span>Pandas</span><span>Matplotlib</span><span>Data Analysis</span></div>
+
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <div class="footer-container">
+
+      <a href="#home" class="logo" style="color:white">
+        Saniya<span>.</span>
+      </a>
+
+      <p>
+        © 2026 Saniya Bano. Built with curiosity and creativity.
+      </p>
+
+      <a href="#home">Back to top ↑</a>
+
     </div>
 
-  </div>
-</section>
+  </footer>
 
-<!-- EXPERIENCE -->
-<section id="experience" class="experience reveal">
-  <div class="section-tag">04 / Experience</div>
-  <h2 class="section-title">Journey So Far</h2>
-  <div class="timeline">
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="timeline-date">2025 &ndash; Present</div>
-      <div class="timeline-card">
-        <div class="tl-role">B.Tech Electronics Engineering</div>
-        <div class="tl-org">Harcourt Butler Technical University, Kanpur</div>
-        <p>Pursuing undergraduate degree while actively learning AI/ML, building projects, and contributing to open source.</p>
-      </div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-dot active"></div>
-      <div class="timeline-date">2024</div>
-      <div class="timeline-card highlight-card">
-        <div class="tl-badge">Internship</div>
-        <div class="tl-role">Web Development Trainee</div>
-        <div class="tl-org">Techpile Technology Pvt. Ltd., Lucknow</div>
-        <p>45-day industrial training on .NET Framework and ASP.NET MVC. Built dynamic web apps with C#, SQL Server. Implemented CRUD operations and UI enhancements.</p>
-      </div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="timeline-date">2024</div>
-      <div class="timeline-card">
-        <div class="tl-badge leadership">Leadership</div>
-        <div class="tl-role">Web Development Head</div>
-        <div class="tl-org">Association of Electronics Engineering, HBTU</div>
-        <p>Led the departmental web development team for technical projects and events. Mentored junior members and coordinated project delivery.</p>
-      </div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="timeline-date">2022 &ndash; 2025</div>
-      <div class="timeline-card">
-        <div class="tl-role">Diploma in Computer Science Engineering</div>
-        <div class="tl-org">Govt. Girls Polytechnic, Bahraich &middot; <strong>Ranked 1st &middot; 81%</strong></div>
-        <p>Topped the department while building a strong foundation in programming, data structures, web development, and engineering fundamentals.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- ACHIEVEMENTS -->
-<section id="achievements" class="achievements reveal">
-  <div class="section-tag">05 / Achievements</div>
-  <h2 class="section-title">Milestones</h2>
-  <div class="achieve-grid">
-    <div class="achieve-card gold">
-      <div class="achieve-num">Rank 1</div>
-      <div class="achieve-text">Ranked 1st in Diploma in CS Engineering &mdash; GGP Bahraich</div>
-    </div>
-    <div class="achieve-card">
-      <div class="achieve-num">AIR 33</div>
-      <div class="achieve-text">All India Rank 33 in CUET-UG 2025 &mdash; HBTU Kanpur Admission</div>
-    </div>
-    <div class="achieve-card">
-      <div class="achieve-num">Cisco</div>
-      <div class="achieve-text">Python Programming Certification &mdash; Cisco</div>
-    </div>
-    <div class="achieve-card">
-      <div class="achieve-num">Gen AI</div>
-      <div class="achieve-text">Generative AI Certification</div>
-    </div>
-    <div class="achieve-card">
-      <div class="achieve-num">IoT</div>
-      <div class="achieve-text">Foundation Course in Internet of Things</div>
-    </div>
-    <div class="achieve-card">
-      <div class="achieve-num">.NET</div>
-      <div class="achieve-text">ASP.NET MVC Certification &mdash; Techpile Technology</div>
-    </div>
-  </div>
-</section>
+  <!-- JAVASCRIPT -->
+  <script>
 
-<!-- CONTACT -->
-<section id="contact" class="contact reveal">
-  <div class="section-tag">06 / Contact</div>
-  <h2 class="section-title">Let's Build Together</h2>
-  <p class="contact-sub">Open to internships, collaborations, open source, and AI/ML projects.</p>
-  <div class="contact-grid">
-    <a href="mailto:shaikhsaniyabano6@gmail.com" class="contact-card">
-      <div class="cc-icon-txt">@</div>
-      <div class="cc-label">Email</div>
-      <div class="cc-val">shaikhsaniyabano6@gmail.com</div>
-    </a>
-    <a href="https://linkedin.com/in/saniya-bano-bba467316" target="_blank" class="contact-card">
-      <div class="cc-icon-txt">in</div>
-      <div class="cc-label">LinkedIn</div>
-      <div class="cc-val">saniya-bano-bba467316</div>
-    </a>
-    <a href="https://github.com/Saniyabano6" target="_blank" class="contact-card">
-      <div class="cc-icon-txt">gh</div>
-      <div class="cc-label">GitHub</div>
-      <div class="cc-val">github.com/Saniyabano6</div>
-    </a>
-    <a href="tel:+919918157032" class="contact-card">
-      <div class="cc-icon-txt">tel</div>
-      <div class="cc-label">Phone</div>
-      <div class="cc-val">+91-9918157032</div>
-    </a>
-  </div>
-</section>
+    // NAVBAR SCROLL
+    const navbar = document.getElementById('navbar');
 
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-inner">
-    <span>Saniya Bano &middot; Electronics Engineering &middot; HBTU Kanpur</span>
-    <span>Built with Python &amp; passion</span>
-  </div>
-</footer>
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 30);
+    });
 
-<script src="script.js"></script>
+
+    // MOBILE MENU
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('active');
+
+      hamburger.setAttribute('aria-expanded', isOpen);
+
+      hamburger.innerHTML = isOpen
+        ? '<i class="fas fa-times"></i>'
+        : '<i class="fas fa-bars"></i>';
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+        hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+      });
+    });
+
+
+    // TYPEWRITER EFFECT
+    const roles = [
+      'AI/ML Enthusiast',
+      'Generative AI Developer',
+      'Python Developer',
+      'Software Developer',
+      'Problem Solver'
+    ];
+
+    const typewriter = document.getElementById('typewriter');
+
+    let roleIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    function typeEffect() {
+      const current = roles[roleIndex];
+
+      if (deleting) {
+        charIndex--;
+      } else {
+        charIndex++;
+      }
+
+      typewriter.textContent = current.substring(0, charIndex);
+
+      let speed = deleting ? 45 : 85;
+
+      if (!deleting && charIndex === current.length) {
+        deleting = true;
+        speed = 1300;
+      } else if (deleting && charIndex === 0) {
+        deleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        speed = 400;
+      }
+
+      setTimeout(typeEffect, speed);
+    }
+
+    typeEffect();
+
+
+    // SCROLL REVEAL
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12
+    });
+
+    document.querySelectorAll('.reveal').forEach(element => {
+      revealObserver.observe(element);
+    });
+
+
+    // ACTIVE NAVIGATION
+    const sections = document.querySelectorAll('section[id]');
+    const navItems = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 150;
+
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navItems.forEach(link => {
+        link.classList.remove('active');
+
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+
+    // NEURAL NETWORK BACKGROUND
+    const canvas = document.getElementById('neuralCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+
+      particles = Array.from({ length: 35 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35
+      }));
+    }
+
+    function drawNetwork() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach((particle, index) => {
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+
+        if (particle.x < 0 || particle.x > canvas.width) {
+          particle.vx *= -1;
+        }
+
+        if (particle.y < 0 || particle.y > canvas.height) {
+          particle.vy *= -1;
+        }
+
+        particles.slice(index + 1).forEach(other => {
+          const dx = particle.x - other.x;
+          const dy = particle.y - other.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (distance < 125) {
+            ctx.beginPath();
+            ctx.moveTo(particle.x, particle.y);
+            ctx.lineTo(other.x, other.y);
+            ctx.strokeStyle = `rgba(118,85,201,${0.13 * (1 - distance / 125)})`;
+            ctx.stroke();
+          }
+        });
+
+        ctx.beginPath();
+        ctx.arc(particle.x, particle.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(118,85,201,0.25)';
+        ctx.fill();
+      });
+
+      requestAnimationFrame(drawNetwork);
+    }
+
+    resizeCanvas();
+    drawNetwork();
+
+    window.addEventListener('resize', resizeCanvas);
+
+
+    // CONTACT FORM - OPENS EMAIL CLIENT
+    document.getElementById('contactForm').addEventListener('submit', event => {
+      event.preventDefault();
+
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const subject = document.getElementById('contactSubject').value.trim();
+      const message = document.getElementById('contactMessage').value.trim();
+
+      const recipient = 'shaikhsaniyabano6@gmail.com';
+
+      const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+
+      const mailto = `mailto:${recipient}?subject=${encodeURIComponent(subject || 'Portfolio Contact')}&body=${encodeURIComponent(body)}`;
+
+      window.location.href = mailto;
+    });
+
+  </script>
+
 </body>
 </html>
